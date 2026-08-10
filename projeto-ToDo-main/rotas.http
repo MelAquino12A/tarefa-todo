@@ -1,0 +1,28 @@
+GET http://localhost:6666/all-tasks
+
+###
+
+GET http://localhost:6666/active-tasks
+
+###
+
+GET http://localhost:6666/completed-tasks
+
+
+###
+
+
+
+POST http://localhost:6666/create-task
+Content-Type: application/json
+
+{
+
+   "description": "Atividades concluídas",
+   "status": 1
+
+}
+
+###
+
+DELETE http://localhost:6666/delete-task/2
