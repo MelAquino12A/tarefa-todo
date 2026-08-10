@@ -5,7 +5,7 @@ const app = express()
 app.use(express.json())
 
 app.get("/all-tasks", (request, response) => {
-  const selectCommand = "SELECT * FROM ToDo_LeonardoBraga"
+  const selectCommand = "SELECT * FROM filmes_MelissaAquinoKamillaRibeiro"
 
   sql.query(selectCommand, (error, data) => {
       if (error) {
@@ -19,7 +19,7 @@ app.get("/all-tasks", (request, response) => {
 
 
 app.get("/active-tasks", (request, response) => {
-  const selectCommand = "SELECT * FROM ToDo_LeonardoBraga WHERE status = 0"
+  const selectCommand = "SELECT * FROM filmes_MelissaAquinoKamillaRibeiro WHERE status = 0"
 
   sql.query(selectCommand, (error, data) => {
       if (error) {
@@ -34,7 +34,7 @@ app.get("/active-tasks", (request, response) => {
 
 
 app.get("/completed-tasks", (request, response) => {
-  const selectCommand = "SELECT * FROM ToDo_LeonardoBraga WHERE status = 1"
+  const selectCommand = "SELECT * FROM filmes_MelissaAquinoKamillaRibeiro WHERE status = 1"
 
   sql.query(selectCommand, (error, data) => {
       if (error) {
@@ -52,7 +52,7 @@ app.post("/create-task", (request, response) => {
 
    const {description, status} = request.body
 
-   const insertCommand = "INSERT INTO ToDo_LeonardoBraga(description, status) VALUES(?, ?)"
+   const insertCommand = "INSERT INTO filmes_MelissaAquinoKamillaRibeiro(description, status) VALUES(?, ?)"
    
    sql.query(insertCommand, [description, status], (error) => {
 
@@ -76,7 +76,7 @@ app.delete("/delete-task/:id", (request, response) => {
 
      const {id} = request.params
 
-     const deleteCommand = "DELETE FROM ToDo_LeonardoBraga WHERE id=?"
+     const deleteCommand = "DELETE FROM filmes_MelissaAquinoKamillaRibeiro WHERE id=?"
 
 
      sql.query(deleteCommand, [id], (error) => {
@@ -93,7 +93,7 @@ app.delete("/delete-task/:id", (request, response) => {
 
        response.json({
 
-        message:"Tarefa apagada com sucesso!"
+        message:"Filme apagado com sucesso!"
 
 
        })

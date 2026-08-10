@@ -6,7 +6,7 @@
      "dev": "node --watch index.js"
   },
   "keywords": [],
-  "author": "Leonardo",
+  "author": "Melissa",
   "type": "module",
   "license": "ISC",
   "description": "",
